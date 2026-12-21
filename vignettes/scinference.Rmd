@@ -20,20 +20,20 @@ knitr::opts_chunk$set(
 
 The package scinference implements the inference methods for synthetic control and related methods proposed in the following two papers:
 
-"An Exact and Robust Conformal Inference Method for Counterfactual and Synthetic Controls" written by V. Chernozhukov, K. Wuthrich, and Y. Zhu (2020). The paper is available here: https://arxiv.org/abs/1712.09089. 
+"An Exact and Robust Conformal Inference Method for Counterfactual and Synthetic Controls" written by V. Chernozhukov, K. Wuthrich, and Y. Zhu (2021). The paper is available here: https://doi.org/10.1080/01621459.2021.1920957 (arXiv: https://arxiv.org/abs/1712.09089). 
 
-"Practical and robust t-test based inference for synthetic control and related methods" written by V. Chernozhukov, K. Wuthrich, and Y. Zhu (2020). The paper is available here: https://arxiv.org/abs/1812.10820. 
+"Debiasing and t-Tests for Synthetic Control Inference on Average Causal Effects" written by V. Chernozhukov, K. Wuthrich, and Y. Zhu (2026). The paper is available here: https://doi.org/10.1086/742424 (arXiv: https://arxiv.org/abs/1812.10820). 
 
 # Overview
 
-The package can be used to make inferences in settings with one treated unit and $J\ge 1$ control units, where the treated unit is untreated for the first $T_0$ time periods and treated for the remaining $T_1$ periods.
+The package can be used to make inferences in settings with one treated unit and $J> 1$ control units, where the treated unit is untreated for the first $T_0$ time periods and treated for the remaining $T_1$ periods.
 
 ## Conformal inference
 The package computes p-values for the null hypothesis that $H_0:(\theta_{T_0+1},\dots,\theta_{T_0+T_1})=(\theta^0_{T_0+1},\dots,\theta^0_{T_0+T_1})$, where $(\theta_{T_0+1},\dots,\theta_{T_0+T_1})$ is the vector of treatment effects in the post-treatment period. The p-values can be computed using moving block and iid permutations. If ci=TRUE, the package also computes pointwise $(1-\alpha)$ confidence intervals for $\theta_t$ for all $T_0+1\le t \le T_0+T_1$.
 
-## T-test
+## t-Test
 
-The package computes the debiased estimator of the ATT over time, $T_1^{-1}\sum_{t=T_0+1}^{T_0+T_1}\theta_t$, including $(1-\alpha)$ confidence intervals. Note that this method requires $T_1$ to be large.
+The package computes the debiased estimator of the ATT over time, $T_1^{-1}\sum_{t=T_0+1}^{T_0+T_1}\theta_t$, including $(1-\alpha)$ confidence intervals. Note that unlike conformal inference, the t-test does not work with $T_1=1$. It requires $T_1$ to be large. 
 
 ## Estimators of the counterfactuals
 The package implements three different estimators of the counterfactuals: difference-in-differences, canonical synthetic control, constrained Lasso. Note that the implementation of synthetic control uses only pre-treatment outcomes as predictors and does not accommodate additional covariates. Moreover, the t-test is currently only available for difference-in-differences and synthetic control.
