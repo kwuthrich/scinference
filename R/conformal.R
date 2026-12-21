@@ -60,7 +60,7 @@ confidence_interval <- function(Y1,Y0,T1,T0,estimation_method,alpha,ci_grid,lsei
   for (t in 1:T1){
     indices   <- c(1:T0,T0+t)
     Y1_temp   <- Y1[indices]
-    Y0_temp   <- Y0[indices,]
+    Y0_temp   <- Y0[indices, , drop = FALSE]
 
     ps_temp <- rep(NA,length(ci_grid))
     for (ind in 1:length(ci_grid)){
